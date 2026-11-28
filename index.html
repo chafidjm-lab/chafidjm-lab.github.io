@@ -302,17 +302,59 @@ a{color:var(--a)}
   animation:ring 1.8s ease-out infinite}
 @keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.9);opacity:0}}
 
+
+/* ---------- QCM oral DCI ---------- */
+.qcard{position:relative;overflow:hidden;border-radius:26px;padding:17px 17px 19px;
+  border:1px solid var(--line);margin-bottom:14px;background:rgba(255,255,255,.04);
+  animation:pop .4s var(--ease) both}
+.qcard i.g{position:absolute;inset:0;z-index:0;opacity:.62}
+.qcard i.gr{position:absolute;inset:0;z-index:1;opacity:.3;
+  background-image:radial-gradient(circle,rgba(255,255,255,.5) .9px,transparent .9px);background-size:17px 17px;
+  -webkit-mask-image:linear-gradient(145deg,#000,transparent 60%);mask-image:linear-gradient(145deg,#000,transparent 60%)}
+.qcard>*{position:relative;z-index:3}
+.qq{font-size:18.5px;font-weight:700;letter-spacing:-.022em;line-height:1.32;margin:17px 0 15px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{text-align:left;padding:12px 14px;border-radius:17px;border:1px solid var(--line);
+  background:rgba(255,255,255,.08);font-size:14.5px;line-height:1.42;width:100%;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  display:flex;gap:10px;align-items:flex-start;
+  transition:transform .18s var(--ease),background .25s,border-color .25s,opacity .25s}
+.opt:active{transform:scale(.978)}
+.opt .k{width:23px;height:23px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.4);
+  display:grid;place-items:center;font-size:11px;font-weight:720;margin-top:1px}
+.opt.good{background:rgba(53,195,125,.3);border-color:#35c37d}
+.opt.good .k{background:#35c37d;border-color:#35c37d;color:#06301b}
+.opt.bad{background:rgba(255,110,95,.26);border-color:#ff6e5f}
+.opt.bad .k{background:#ff6e5f;border-color:#ff6e5f;color:#3b0f09}
+.opt.dim{opacity:.42}
+.expl{margin-top:15px;padding:13px 15px;border-radius:17px;background:rgba(0,0,0,.34);
+  border:1px solid var(--line);font-size:14px;line-height:1.56;
+  animation:pop .35s var(--ease) both}
+.expl .vt{display:block;font-size:10.5px;font-weight:720;letter-spacing:.13em;
+  text-transform:uppercase;margin-bottom:5px}
+.expl .vt.ok{color:#5fe3a1} .expl .vt.ko{color:#ff9d8f}
+.flag{display:block;margin-top:11px;font-size:11.5px;padding:7px 12px;border-radius:14px;
+  background:rgba(244,241,168,.14);color:var(--yel);border:1px solid rgba(244,241,168,.28)}
+.score{text-align:center;padding:34px 18px 24px;border-radius:26px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  margin-bottom:14px;animation:pop .5s var(--ease) both}
+.score .n{font-size:58px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.score .n span{font-size:26px;opacity:.55;font-weight:700}
+.score .m{font-size:15px;margin-top:9px;line-height:1.5}
+.score .d{font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.7;text-align:left}
+.score .d b{color:var(--ink);font-weight:620}
+
 /* ---------- nav flottante ---------- */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));z-index:40;
   background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:34px;padding:5px;
   -webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);
   box-shadow:0 18px 44px -16px rgba(0,0,0,.9)}
 .navrow{display:flex;position:relative}
-.pill{position:absolute;top:0;bottom:0;left:0;width:33.3333%;padding:0 3px;pointer-events:none;
+.pill{position:absolute;top:0;bottom:0;left:0;width:25%;padding:0 3px;pointer-events:none;
   transition:transform .42s cubic-bezier(.3,1.25,.4,1),opacity .25s}
 .pill i{display:block;height:100%;border-radius:28px;background:rgba(255,255,255,.13);
   border:1px solid rgba(255,255,255,.14)}
-.nav button{width:88px;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
+.nav button{width:80px;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
   font-size:10px;color:var(--muted);font-weight:580;position:relative;z-index:2;
   transition:color .3s var(--ease)}
 .nav button.on{color:#fff}
@@ -386,11 +428,37 @@ a{color:var(--a)}
   </div>
 </div></div>
 
+
+<!-- ORAL DCI -->
+<div class="screen" id="s-oral"><div class="wrap">
+  <div id="or-home">
+    <p class="big" style="font-size:34px">Oral DCI</p>
+    <p class="sub">QCM d'entraînement — <b id="or-tot">0</b> questions. Choisis un thème et un niveau.</p>
+    <div class="sec">Thème</div>
+    <div class="chips" id="or-cat"></div>
+    <div class="sec">Difficulté</div>
+    <div class="chips" id="or-lvl"></div>
+    <div class="startbar">
+      <span class="nb"><b id="or-cnt">0</b><span id="or-cntl">questions</span></span>
+      <button class="btn-y" id="or-go">Commencer</button>
+    </div>
+  </div>
+  <div id="or-run" hidden>
+    <div class="rev-bar"><i id="or-prog"></i></div>
+    <div id="or-card"></div>
+    <div class="rev-nav">
+      <button class="rbtn" id="or-quit" aria-label="Changer de thème">↺</button>
+      <button class="btn-y" id="or-next">Suivante</button>
+    </div>
+  </div>
+</div></div>
+
 <nav class="nav"><div class="navrow">
   <i class="pill" id="pill"><i></i></i>
   <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>Accueil</button>
   <button data-go="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Chercher</button>
   <button data-go="rev"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8 10h8M8 14h5"/></svg>Réviser</button>
+  <button data-go="oral"><svg viewBox="0 0 24 24"><path d="M12 3.5a3 3 0 0 1 3 3V12a3 3 0 0 1-6 0V6.5a3 3 0 0 1 3-3Z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>Oral DCI</button>
 </div></nav>
 
 <script>
@@ -559,6 +627,116 @@ const CARDS=[
 ["Comment se couvrir du risque de change ?","Facturer en euros, acheter une <b>couverture à terme</b>, utiliser une <b>option de change</b>, ou compenser par des flux en sens inverse.","moi",3]
 ];
 
+const QCAT=[{id:"mkt",t:"Marketing international",c:"#1d4e89"},{id:"vei",t:"Veille et SIM",c:"#17775a"},{id:"pay",t:"Étude pays",c:"#5a3d9e"},{id:"pdm",t:"Concurrence et parts de marché",c:"#b8402a"},{id:"dem",t:"La demande",c:"#b5611a"},{id:"dis",t:"Distribution",c:"#0f7280"},{id:"dia",t:"Diagnostic et dossier export",c:"#8a3a62"},{id:"pro",t:"Offre produit",c:"#24508f"},{id:"prx",t:"Politique de prix",c:"#a8332f"},{id:"rnt",t:"Seuil de rentabilité",c:"#2f6f8f"},{id:"sou",t:"Organismes de soutien à l'export",c:"#2f7f4f"},{id:"ora",t:"L'oral : méthode et règlement",c:"#6b4fa8"}];
+const QCM=[
+["Le marketing d'étude consiste principalement à :",["Définir le positionnement","Collecter des informations sur le marché cible","Fixer le prix export"],1,"mkt",1,"Le marketing d'étude, c'est la phase de collecte : on recueille l'information sur le marché avant de décider quoi que ce soit."],
+["Le marketing stratégique vise :",["Les objectifs à long terme","Les actions commerciales immédiates","La fixation du prix"],0,"mkt",1,"Stratégique = long terme (segmentation, ciblage, positionnement). Les actions immédiates, c'est l'opérationnel."],
+["Le marketing opérationnel repose sur :",["Le SWOT","Le marketing mix (4P)","Le diagnostic interne"],1,"mkt",1,"L'opérationnel, c'est la mise en œuvre concrète : Produit, Prix, Place, Promotion."],
+["Dans les 4P, le « Place » correspond à :",["La communication","La distribution","Le prix"],1,"mkt",1,"Place = distribution. La communication, c'est Promotion."],
+["Une stratégie d'écrémage consiste à :",["Fixer un prix inférieur","Fixer un prix identique","Fixer un prix supérieur"],2,"mkt",2,"Écrémage = prix élevé pour viser le haut de marché et dégager de la marge. Le prix bas, c'est la pénétration ; le prix identique, l'alignement.",1],
+["La distribution sélective consiste à :",["Vendre partout","Choisir certains points de vente","Vendre uniquement en ligne"],1,"mkt",1,"Sélective = on retient des revendeurs répondant à des critères. Vendre partout, c'est l'intensive."],
+["Le marketing digital inclut :",["Le Search, Social, Display, Mobile","Uniquement les réseaux sociaux","Uniquement la publicité TV"],0,"mkt",1,"Les quatre leviers du digital. La TV n'est pas du digital."],
+["L'IA permet dans le marketing digital :",["La création de contenus multimodaux","La suppression des workflows","L'arrêt des campagnes publicitaires"],0,"mkt",2,"L'IA génère textes, images, vidéos. Elle automatise les workflows, elle ne les supprime pas.",1],
+["Une stratégie glocale consiste à :",["Adapter totalement l'offre","Proposer une offre identique partout","Adapter légèrement une stratégie globale"],2,"mkt",2,"Glocal = global + local : un socle mondial, ajusté à la marge selon les marchés."],
+["Vrai ou faux : le marketing d'étude intervient uniquement après le lancement du produit.",["Vrai","Faux"],1,"mkt",1,"Faux. Il intervient avant tout : c'est lui qui éclaire la décision de lancer ou non."],
+["L'intelligence économique vise à :",["Créer des produits","Fournir un avantage concurrentiel","Fixer les prix"],1,"vei",1,"Collecter, analyser et protéger l'information stratégique pour prendre de l'avance sur les concurrents."],
+["La veille concurrentielle analyse :",["Les comportements d'achat","Les brevets","L'offre des concurrents"],2,"vei",1,"Produits, prix, positionnement des concurrents. Les brevets relèvent de la veille technologique."],
+["Le benchmarking consiste à :",["Copier les concurrents directs","Observer des secteurs non concurrents","Étudier uniquement les prix"],1,"vei",3,"Le benchmarking va chercher les meilleures pratiques, y compris hors de son secteur, pour s'en inspirer. Copier un concurrent direct, c'est la stratégie « me too », pas du benchmarking.",1],
+["Le SIM permet :",["De stocker et diffuser l'information","De fixer le prix export","De produire les biens"],0,"vei",1,"Le Système d'Information Marketing collecte, stocke, traite et diffuse l'information marketing."],
+["Les sources publiques incluent :",["Les réseaux sociaux","Business France","Les fournisseurs"],1,"vei",1,"Business France est un organisme public. Les réseaux sociaux et les fournisseurs sont des sources privées."],
+["Vrai ou faux : le data mining permet d'explorer de grandes quantités de données.",["Vrai","Faux"],0,"vei",1,"Vrai. C'est l'extraction de corrélations et de tendances dans de gros volumes de données."],
+["La méthode APR signifie :",["Analyse / Prix / Résultats","Accessibilité / Potentialité / Risques","Analyse / Prévision / Répartition"],1,"pay",1,"Les trois critères de la fiche pays : le marché est-il accessible, porteur, et à quel risque ?"],
+["La méthode PESTEL analyse :",["Les concurrents","Les facteurs externes","Les coûts internes"],1,"pay",1,"Politique, Économique, Socioculturel, Technologique, Écologique, Légal : le macro-environnement."],
+["La matrice de sélection des marchés permet :",["De choisir le pays le plus porteur","De fixer le prix export","De définir la segmentation"],0,"pay",1,"On note chaque pays sur des critères pondérés et on compare les scores."],
+["Le risque pays Coface « D » signifie :",["Risque faible","Risque moyen","Risque très élevé"],2,"pay",2,"L'échelle Coface va de A1 (très faible) à E (extrême). D correspond à un risque très élevé."],
+["Les IDE entrants indiquent :",["Le taux d'ouverture du pays","Le niveau de production locale","Le taux de chômage"],0,"pay",3,"Les investissements directs étrangers entrants mesurent l'attractivité et l'ouverture du pays aux capitaux étrangers. Ils ne disent rien du chômage.",1],
+["Les nouvelles routes de la soie sont un projet :",["Européen","Japonais","Chinois"],2,"pay",1,"La Belt and Road Initiative, lancée par la Chine en 2013."],
+["Vrai ou faux : les risques environnementaux peuvent affecter la chaîne d'approvisionnement.",["Vrai","Faux"],0,"pay",1,"Vrai. Sécheresse, inondation, typhon : la supply chain est directement exposée."],
+["La concurrence directe correspond à :",["Des produits différents","Des produits substituables","Des produits de même nature"],2,"pdm",3,"Concurrence directe = même nature de produit, même besoin, même clientèle. Les produits substituables, qui répondent autrement au même besoin, relèvent de la concurrence indirecte.",1],
+["La position de leader signifie :",["La plus forte PDM","Le prix le plus bas","Le plus grand nombre de produits"],0,"pdm",1,"Le leader est celui qui détient la part de marché la plus élevée."],
+["La PDM en valeur se calcule à partir :",["Des quantités vendues","Du chiffre d'affaires","Du prix psychologique"],1,"pdm",2,"En valeur = CA de l'entreprise / CA total du marché. Les quantités donnent la PDM en volume."],
+["Un FCS est :",["Un facteur indispensable pour réussir sur un marché","Un indicateur financier","Un mode de distribution"],0,"pdm",1,"Facteur Clé de Succès : la condition sans laquelle on ne perce pas sur ce marché."],
+["Le mapping permet :",["De calculer la PDM","De visualiser le positionnement","De mesurer la demande"],1,"pdm",1,"La carte perceptuelle place les marques sur deux axes pour voir qui occupe quelle position."],
+["La stratégie « me too » consiste à :",["Innover fortement","Copier le leader","Réduire les prix"],1,"pdm",1,"On imite l'offre du leader plutôt que d'innover."],
+["Vrai ou faux : le positionnement correspond à la perception du produit par les consommateurs.",["Vrai","Faux"],0,"pdm",2,"Vrai. On peut vouloir un positionnement, mais c'est la perception du client qui fait foi."],
+["Le prescripteur :",["Achète le produit","Paye le produit","Influence l'achat"],2,"dem",2,"Le prescripteur recommande sans acheter ni payer : le médecin, l'architecte, l'enseignant.",1],
+["La segmentation BtoB peut se faire selon :",["Le style de vie","Le secteur d'activité","Le goût"],1,"dem",1,"En BtoB on segmente par secteur, taille, zone géographique. Style de vie et goûts, c'est du BtoC."],
+["Le lead scoring consiste à :",["Noter les prospects","Fixer les prix","Déterminer les coûts"],0,"dem",2,"On attribue un score à chaque prospect selon sa maturité pour prioriser l'effort commercial.",1],
+["La pyramide de Maslow classe les besoins :",["Par ordre alphabétique","Du plus vital au plus personnel","Par prix"],1,"dem",1,"De la base (physiologique, sécurité) au sommet (estime, accomplissement)."],
+["Une motivation hédoniste correspond à :",["Faire plaisir aux autres","Se faire plaisir","Affirmer son statut"],1,"dem",3,"Hédoniste = se faire plaisir à soi. Faire plaisir aux autres, c'est la motivation oblative ; affirmer son statut, c'est l'auto-expression.",1],
+["Le taux de pénétration mesure :",["La part des importations","Le nombre d'acheteurs rapporté à la demande théorique","Le chiffre d'affaires du marché"],1,"pdm",2,"Acheteurs réels / acheteurs potentiels. Il dit quelle fraction du marché possible est déjà conquise."],
+["Vrai ou faux : les achats impulsifs nécessitent une forte réflexion.",["Vrai","Faux"],1,"dem",1,"Faux. L'achat impulsif est justement non réfléchi."],
+["Une stratégie intensive vise :",["Une couverture maximale","Une image haut de gamme","Une exclusivité territoriale"],0,"dis",1,"On vend dans le maximum de points de vente, typique des produits de grande consommation."],
+["L'exportation directe permet :",["Une maîtrise totale","Aucun contrôle","Une dépendance totale aux intermédiaires"],0,"dis",1,"Sans intermédiaire, on garde la maîtrise du prix, de l'image et de la relation client — mais on porte tout le coût et le risque."],
+["Le concessionnaire :",["Achète et revend avec exclusivité","Est salarié de l'entreprise","Ne peut pas fixer ses prix"],0,"dis",2,"Il achète ferme, revend pour son compte, et bénéficie d'une exclusivité territoriale."],
+["Le circuit long comporte :",["Aucun intermédiaire","Un seul intermédiaire","Plusieurs intermédiaires"],2,"dis",1,"Circuit direct = zéro, court = un, long = plusieurs."],
+["La distribution multicanal permet :",["De réduire les points de vente","De diversifier les modes de distribution","De supprimer les intermédiaires"],1,"dis",1,"Magasin, site, marketplace, revendeurs : plusieurs canaux en parallèle."],
+["Vrai ou faux : le choix du mode d'accès dépend aussi des contraintes du produit.",["Vrai","Faux"],0,"dis",1,"Vrai. Un produit périssable, volumineux ou technique n'appelle pas le même circuit."],
+["Le diagnostic interne analyse :",["Les concurrents","Les ressources de l'entreprise","Les normes du pays"],1,"dia",1,"Capacité de production, finances, compétences, produit : ce qui est sous le contrôle de l'entreprise."],
+["Le diagnostic externe inclut :",["Le PESTEL","Le cycle de vie","Le mapping"],0,"dia",1,"Le PESTEL décrit l'environnement, donc l'externe."],
+["Le SWOT combine :",["Forces / Faiblesses / Opportunités / Menaces","Prix / Produit / Place / Promotion","Offre / Demande / Distribution / Environnement"],0,"dia",1,"Forces et faiblesses viennent de l'interne, opportunités et menaces de l'externe."],
+["Une stratégie offensive repose sur :",["Faiblesses / Menaces","Forces / Opportunités","Forces / Menaces"],1,"dia",2,"On attaque avec ses forces là où le marché offre des opportunités. Forces/Menaces donne la défensive."],
+["L'étude de faisabilité vise :",["À analyser la rentabilité","À fixer le prix","À choisir le packaging"],0,"dia",1,"Le projet est-il tenable techniquement, commercialement et financièrement ?"],
+["Vrai ou faux : le diagnostic export doit être mis à jour régulièrement.",["Vrai","Faux"],0,"dia",1,"Vrai. Marchés, concurrence et réglementation bougent en permanence."],
+["Le conditionnement primaire correspond à :",["L'emballage de transport","La première enveloppe du produit","Le film de palette"],1,"pro",1,"Celui qui touche le produit : la bouteille, le sachet, le flacon."],
+["La marque doit être :",["Déceptive","Non distinctive","Licite"],2,"pro",2,"Une marque doit être licite, distinctive et non déceptive, c'est-à-dire ne pas tromper le consommateur."],
+["La qualité subjective dépend :",["Des normes","De la perception du client","Du prix psychologique uniquement"],1,"pro",1,"La qualité objective se mesure par les normes ; la subjective, c'est ce que ressent le client."],
+["La glocalisation consiste à :",["Standardiser totalement","Adapter totalement","Adapter légèrement une stratégie globale"],2,"pro",1,"Même logique que la stratégie glocale : un cadre global, des ajustements locaux."],
+["Le cycle de vie comprend :",["2 phases","3 phases","4 phases"],2,"pro",1,"Lancement, croissance, maturité, déclin."],
+["Vrai ou faux : le dépôt de marque à l'EUIPO protège dans les 27 pays de l'UE.",["Vrai","Faux"],0,"pro",3,"Vrai. La marque de l'Union européenne, déposée à l'EUIPO, couvre d'un coup les 27 États membres. Pour aller au-delà, il faut passer par le système de Madrid (OMPI).",1],
+["Le coût de revient inclut :",["Uniquement les coûts directs","Uniquement les coûts indirects","Les coûts directs et indirects"],2,"prx",2,"Le coût de revient complet additionne tout ce qui a été engagé pour amener le produit jusqu'au client."],
+["La marge brute se calcule :",["PV − coût de revient","PV − coût d'achat","PV − frais accessoires"],1,"prx",2,"Marge brute = prix de vente − coût d'achat. Avec le coût de revient, on obtient le résultat, pas la marge brute."],
+["Le seuil de rentabilité correspond à :",["Le CA minimum pour être rentable","Le CA maximum","Le prix psychologique"],0,"prx",1,"Le chiffre d'affaires à partir duquel le résultat devient positif."],
+["Une stratégie d'écrémage fixe :",["Un prix bas","Un prix identique","Un prix élevé"],2,"prx",2,"Même réponse qu'à la question 5 : écrémage = prix élevé.",1],
+["Vrai ou faux : le prix psychologique peut être inférieur au coût de revient.",["Vrai","Faux"],1,"prx",3,"Faux. Le prix psychologique est celui que le marché accepte ; s'il tombe sous le coût de revient, on vend à perte et le projet n'est pas viable.",1],
+["Combien de temps dure l'exposé de l'oral professionnel de DCI ?",["3 minutes maximum","5 minutes maximum","10 minutes maximum"],1,"ora",1,"5 minutes maximum, sans être interrompu. L'entretien avec le jury vient ensuite."],
+["Combien de temps dure l'entretien avec le jury ?",["5 minutes","10 à 15 minutes maximum","20 minutes"],1,"ora",1,"10 à 15 minutes maximum, après l'exposé."],
+["Qui choisit la situation professionnelle présentée à l'oral ?",["Le candidat","Le professeur","Le tirage au sort"],1,"ora",2,"Le professeur choisit une situation dans ton dossier. Tu dois donc être prêt sur toutes, pas seulement sur ta préférée."],
+["Que deviens le dossier professionnel à l'issue de l'oral ?",["Il est conservé par le candidat","Il est remis au professeur","Il est envoyé au rectorat par le candidat"],1,"ora",1,"Tu l'apportes complet et tu le remets au professeur à la fin de l'oral."],
+["Quels éléments doivent caractériser chaque situation professionnelle du dossier ?",["Contexte, diagnostic, objectifs, méthodologies, résultats, préconisations","Seulement le contexte et les résultats","Uniquement les outils utilisés"],0,"ora",2,"C'est la trame imposée par le règlement d'examen. Si l'un de ces six éléments manque, la situation est incomplète."],
+["Quel bloc de compétences l'oral de DCI couvre-t-il ?",["Le bloc 1","Le bloc 2","Le bloc 3"],2,"ora",2,"Le dossier couvre l'ensemble des compétences associées au bloc 3."],
+["Que se passe-t-il si le dossier est déclaré non conforme ?",["Le candidat passe quand même et perd des points","Le candidat obtient la mention NV et ne peut pas être interrogé","Le candidat repasse l'épreuve en septembre"],1,"ora",3,"Non-conformité = mention NV. Même présent, le candidat ne peut pas être interrogé, et le diplôme ne peut pas lui être délivré. C'est éliminatoire."],
+["Comment le règlement qualifie-t-il le plagiat dans le dossier ?",["Une erreur de méthode","Une situation de fraude","Un motif de retrait de points"],1,"ora",2,"Le dossier est une production originale et personnelle soumise à la réglementation de la fraude aux examens. Tout plagiat est une fraude."],
+["Sur quoi porte l'entretien avec le jury ?",["Uniquement sur la situation présentée","Sur la situation, les autres situations du dossier, les notions de cours et les compétences DCI","Uniquement sur le stage"],1,"ora",3,"Quatre terrains : la situation initiale, les autres situations du dossier, les notions et méthodes vues sur les deux années, et les compétences liées à la discipline."],
+["Quelle est la bonne structure d'un exposé de 5 minutes ?",["Contexte, problématique, méthode, résultats, préconisations","Toute l'histoire de l'entreprise puis les résultats","Les résultats d'abord, le reste si le temps le permet"],0,"ora",2,"Compte environ 45 s de contexte, 30 s de problématique, 1 min 30 de méthode, 1 min 30 de résultats et 45 s de préconisations."],
+["Quel est le guichet unique de l'export créé en 2018 en France ?",["Team France Export","France Num","Export Partners"],0,"sou",1,"Team France Export réunit Business France, les CCI et Bpifrance, en lien avec les Régions, en un seul point d'entrée pour les entreprises."],
+["Quel organisme gère le dispositif V.I.E ?",["Bpifrance","Business France","La Douane"],1,"sou",1,"Business France pilote le Volontariat International en Entreprise."],
+["Quelles sont les conditions d'âge du V.I.E ?",["De 18 à 28 ans","De 21 à 35 ans","Aucune condition d'âge"],0,"sou",2,"De 18 à 28 ans inclus, pour une mission de 6 à 24 mois, réservée aux ressortissants de l'Espace économique européen."],
+["À quoi sert l'assurance prospection de Bpifrance ?",["À couvrir le risque d'impayé","À couvrir les frais de prospection d'un nouveau marché","À couvrir le risque de change"],1,"sou",2,"Elle avance une partie du budget de prospection, puis le remboursement s'ajuste au chiffre d'affaires réellement réalisé sur la zone. Si la prospection échoue, la perte est limitée."],
+["Qui gère aujourd'hui les garanties publiques à l'export pour le compte de l'État ?",["La Coface","Bpifrance Assurance Export","Business France"],1,"sou",3,"Depuis 2017, ces garanties publiques sont gérées par Bpifrance Assurance Export. La Coface est redevenue un assureur-crédit privé, qui publie toujours les notations risque pays."],
+["Que fait le réseau CCI France International ?",["Il représente les chambres de commerce françaises à l'étranger","Il délivre les certificats d'origine en France","Il assure le transport des marchandises"],0,"sou",2,"Un réseau de chambres implantées dans de nombreux pays, qui fournit appui local, mise en relation et hébergement d'entreprises."],
+["À quoi sert l'assurance change de Bpifrance ?",["À garantir le cours de la devise d'une offre export","À couvrir les marchandises pendant le transport","À financer la trésorerie"],0,"sou",2,"Elle sécurise le cours entre la remise de l'offre et le paiement, pour que la marge ne soit pas mangée par la variation de la devise."],
+["Qui sont les Conseillers du Commerce Extérieur de la France ?",["Des fonctionnaires du ministère","Des chefs d'entreprise bénévoles nommés par décret","Des salariés de Business France"],1,"sou",3,"Des dirigeants et cadres expérimentés, nommés par décret, qui conseillent bénévolement les pouvoirs publics et parrainent les PME à l'export."],
+["Quel organisme délivre le Renseignement Tarifaire Contraignant (RTC) ?",["La Douane","La CCI","Business France"],0,"sou",2,"La Douane. Le RTC fixe de façon contraignante le classement tarifaire d'une marchandise dans toute l'Union européenne."],
+["Que désigne le statut d'OEA ?",["Opérateur Économique Agréé, un statut douanier de confiance","Organisme d'Export Agréé","Opérateur d'Expédition Autorisé"],0,"sou",3,"L'Opérateur Économique Agréé bénéficie de facilités douanières : contrôles allégés, procédures simplifiées, reconnaissance mutuelle avec certains pays tiers."],
+["Quel est le rôle des Régions dans le soutien à l'export ?",["Aucun, c'est une compétence de l'État","Elles cofinancent des aides et portent les agences régionales de développement","Elles délivrent les licences d'exportation"],1,"sou",2,"Depuis la loi NOTRe, la Région est chef de file du développement économique : elle cofinance les aides à l'international et anime le réseau local."],
+["Que sont les OSCI ?",["Les Opérateurs Spécialisés du Commerce International","Les Organismes de Sécurité du Commerce International","Les Offices de Soutien au Commerce Industriel"],0,"sou",3,"Des sociétés d'accompagnement et de commerce international, qui portent tout ou partie de la démarche export d'une entreprise."],
+["Quelle est la formule du seuil de rentabilité en valeur ?",["Charges fixes / taux de marge sur coût variable","Charges fixes × taux de marge","Chiffre d'affaires − charges fixes"],0,"rnt",1,"SR = charges fixes / taux de MCV. C'est le CA à partir duquel les charges fixes sont absorbées."],
+["Comment calcule-t-on la marge sur coût variable ?",["CA − charges fixes","CA − charges variables","CA − coût de revient"],1,"rnt",1,"MCV = chiffre d'affaires − charges variables. C'est elle qui doit couvrir les charges fixes."],
+["Le taux de marge sur coût variable se calcule :",["MCV / CA","MCV / charges fixes","CA / MCV"],0,"rnt",1,"Taux de MCV = MCV / CA, exprimé en pourcentage."],
+["Charges fixes 120 000 €, CA 400 000 €, charges variables 240 000 €. Quel est le seuil de rentabilité ?",["240 000 €","300 000 €","360 000 €"],1,"rnt",3,"MCV = 400 000 − 240 000 = 160 000 €. Taux de MCV = 160 000 / 400 000 = 40 %. SR = 120 000 / 0,40 = 300 000 €."],
+["Avec un CA annuel de 400 000 € et un seuil de rentabilité de 300 000 €, quel est le point mort ?",["Au bout de 7 mois","Au bout de 9 mois","Au bout de 11 mois"],1,"rnt",3,"Point mort = (SR / CA) × 12 = (300 000 / 400 000) × 12 = 9 mois."],
+["Qu'est-ce que le point mort ?",["Le montant du seuil de rentabilité","La date à laquelle le seuil de rentabilité est atteint","Le résultat nul en fin d'exercice"],1,"rnt",2,"Le seuil de rentabilité est un montant, le point mort est une date. C'est la distinction classique en correction."],
+["Qu'est-ce que la marge de sécurité ?",["CA − seuil de rentabilité","Seuil de rentabilité − charges fixes","CA − charges variables"],0,"rnt",2,"Elle mesure de combien le chiffre d'affaires peut baisser avant de repasser sous le seuil."],
+["Que se passe-t-il pour le seuil de rentabilité si les charges fixes augmentent ?",["Il baisse","Il augmente","Il ne change pas"],1,"rnt",2,"Plus de charges fixes à absorber, donc il faut vendre davantage : le seuil monte."],
+["Le seuil de rentabilité en quantité se calcule :",["Charges fixes / MCV unitaire","Charges fixes / prix de vente","CA / MCV unitaire"],0,"rnt",3,"On divise les charges fixes par la marge sur coût variable dégagée par chaque unité vendue."],
+["La part de marché en volume se calcule :",["CA de l'entreprise / CA du marché","Quantités vendues par l'entreprise / quantités vendues sur le marché","Nombre de clients / population totale"],1,"pdm",1,"En volume on raisonne en quantités, en valeur en chiffre d'affaires."],
+["Qu'est-ce que la part de marché relative ?",["PDM de l'entreprise / PDM du principal concurrent","PDM de l'entreprise / 100","PDM du marché / nombre de concurrents"],0,"pdm",3,"Elle situe l'entreprise par rapport au leader. Supérieure à 1, l'entreprise est elle-même leader."],
+["Une entreprise réalise 2 M€ de CA sur un marché de 25 M€. Quelle est sa part de marché en valeur ?",["4 %","8 %","12,5 %"],1,"pdm",2,"2 / 25 = 0,08, soit 8 %."],
+["Une PDM en valeur supérieure à la PDM en volume signifie :",["Que l'entreprise vend plus cher que la moyenne du marché","Que l'entreprise vend moins cher","Que l'entreprise vend plus d'unités"],0,"pdm",3,"Elle pèse plus en euros qu'en unités : son prix moyen est au-dessus de celui du marché. C'est typique d'un positionnement haut de gamme."],
+["Qu'est-ce que le taux d'équipement ?",["La part des foyers possédant déjà le produit","La part des acheteurs réguliers","La part de marché du leader"],0,"pdm",2,"Il dit si le marché est encore ouvert ou déjà saturé."],
+["Dans une étude de marché, qu'est-ce que le marché potentiel ?",["Les clients actuels de l'entreprise","Les clients actuels plus les non-consommateurs relatifs","L'ensemble de la population"],1,"pdm",3,"Les non-consommateurs relatifs peuvent être convertis ; les non-consommateurs absolus, non. Le marché potentiel s'arrête donc aux premiers."],
+["Que doit contenir un dossier export complet ?",["Uniquement l'étude de marché","Le diagnostic, l'étude de marché, le mode d'accès, le chiffrage et les préconisations","Le contrat de vente et la facture"],1,"dia",2,"C'est le fil complet : où en est l'entreprise, quel marché, comment y entrer, pour quel coût et quelle rentabilité, et que recommande-t-on."],
+["Dans un dossier export, à quoi sert la partie préconisations ?",["À résumer l'étude","À proposer des actions concrètes, chiffrées et hiérarchisées","À justifier le choix du pays"],1,"dia",2,"C'est là qu'on te juge. Une préconisation sans coût, sans délai et sans responsable ne vaut rien."],
+["Qu'est-ce qu'une étude documentaire ?",["Une étude menée sur le terrain auprès des clients","Une étude à partir de sources déjà existantes","Un sondage téléphonique"],1,"vei",1,"Aussi appelée desk research : on exploite des données déjà publiées. L'étude terrain, elle, produit des données nouvelles."],
+["Quelle est la différence entre source primaire et source secondaire ?",["La primaire est publique, la secondaire est privée","La primaire est collectée directement, la secondaire existe déjà","Il n'y a aucune différence"],1,"vei",2,"Primaire = tu la produis toi-même (entretien, questionnaire). Secondaire = elle existait avant toi (rapport, base de données)."],
+["La veille technologique porte sur :",["Les brevets et les innovations","Les prix des concurrents","Les évolutions réglementaires"],0,"vei",2,"Brevets, procédés, innovations. Le réglementaire relève de la veille juridique."],
+["Quelle est la différence entre segmentation et ciblage ?",["Aucune, ce sont deux mots pour la même chose","La segmentation découpe le marché, le ciblage choisit les segments retenus","La segmentation choisit les clients, le ciblage découpe le marché"],1,"mkt",2,"On découpe d'abord en segments homogènes, puis on décide lesquels on attaque, puis on se positionne. Segmentation, ciblage, positionnement."],
+["Une stratégie de pénétration consiste à :",["Fixer un prix élevé pour viser le haut de gamme","Fixer un prix bas pour conquérir rapidement des parts de marché","S'aligner sur le prix des concurrents"],1,"mkt",2,"Prix bas, volumes rapides, parts de marché prises vite. L'inverse de l'écrémage."],
+["Qu'est-ce que la standardisation d'une offre à l'international ?",["Proposer la même offre sur tous les marchés","Adapter l'offre à chaque pays","Vendre uniquement dans l'Union européenne"],0,"mkt",1,"Elle réduit les coûts par les économies d'échelle, mais ignore les spécificités locales. L'adaptation fait l'inverse."],
+["Quel est l'intérêt d'une étude de faisabilité avant un lancement export ?",["Vérifier que le projet est tenable techniquement, commercialement et financièrement","Fixer le prix de vente définitif","Choisir le transporteur"],0,"dia",1,"C'est le filtre avant d'engager des moyens : si l'un des trois volets ne tient pas, le projet s'arrête là."]
+];
+
 /* ---------- données ---------- */
 const DEADLINES = [
  {d:"2026-12-02", t:"Devoir sur table de RCI", s:"L'entretien commercial, chapitre 8", go:"rci"},
@@ -606,7 +784,7 @@ const pct = () => {
 };
 
 /* ---------- navigation ---------- */
-const ORDER = {home:0, search:1, rev:2, mat:1.5};
+const ORDER = {home:0, search:1, rev:2, oral:3, mat:1.5};
 let screen = 'home', matId = null;
 function show(s, push){
   const dir = ORDER[s] >= ORDER[screen] ? 'fwd' : 'bwd';
@@ -615,7 +793,7 @@ function show(s, push){
   el.classList.add('on');
   if (screen !== s) el.classList.add(dir);
   screen = s;
-  const idx = {home:0, search:1, rev:2}[s];
+  const idx = {home:0, search:1, rev:2, oral:3}[s];
   $('#pill').style.opacity = idx === undefined ? '0' : '1';
   if (idx !== undefined) $('#pill').style.transform = 'translateX(' + (idx*100) + '%)';
   document.querySelectorAll('.nav button').forEach(b =>
@@ -624,7 +802,7 @@ function show(s, push){
   $('#back').hidden = !isMat;
   $('#orb').hidden = isMat;
   $('#title').textContent = isMat ? DATA.find(x=>x.id===matId).short
-    : s === 'search' ? 'Recherche' : s === 'rev' ? 'Révision' : 'BTS CI 2';
+    : s === 'search' ? 'Recherche' : s === 'rev' ? 'Révision' : s === 'oral' ? 'Oral DCI' : 'BTS CI 2';
   if (!isMat) document.documentElement.style.removeProperty('--a');
   window.scrollTo(0,0);
   if (push !== false) history.pushState({s, m:matId}, '');
@@ -869,8 +1047,110 @@ $('#rev-flip').onclick = flip;
 $('#rev-next').onclick = nextCard;
 $('#rev-quit').onclick = quit;
 
+
+/* ---------- QCM oral DCI ---------- */
+let qcat = 'all', qlvl = 0, qdeck = [], qpos = 0, qgood = 0, qmiss = [], qdone = false, qlock = false;
+const catOf = id => QCAT.find(c => c.id === id);
+const qpool = () => QCM.filter(q => (qcat === 'all' || q[3] === qcat) && (!qlvl || q[4] === qlvl));
+const qcount = (c,l) => QCM.filter(q => (c === 'all' || q[3] === c) && (!l || q[4] === l)).length;
+
+function drawOral(){
+  $('#or-tot').textContent = QCM.length;
+  $('#or-cat').innerHTML =
+    `<button class="chip-s${qcat==='all'?' sel':''}" data-c="all" style="--i:0">
+       <i class="g" style="background:${mesh(NEUTRAL)}"></i><span>Tout<em>${QCM.length}</em></span></button>`
+    + QCAT.map((c,k) => `<button class="chip-s${qcat===c.id?' sel':''}" data-c="${c.id}" style="--i:${k+1}">
+        <i class="g" style="background:${mesh(c.c)}"></i><span>${esc(c.t)}<em>${qcount(c.id,0)}</em></span></button>`).join('');
+  $('#or-lvl').innerHTML =
+    `<button class="chip-s${qlvl===0?' sel':''}" data-l="0" style="--i:0">
+       <i class="g" style="background:${mesh(NEUTRAL)}"></i><span>Tous niveaux</span></button>`
+    + LVL.map((l,k) => `<button class="chip-s${qlvl===l.n?' sel':''}" data-l="${l.n}" style="--i:${k+1}">
+        <i class="g" style="background:${mesh(qcat==='all'?NEUTRAL:catOf(qcat).c)}"></i>
+        <span>${esc(l.t)}<em>${qcount(qcat,l.n)}</em></span></button>`).join('');
+  const n = qpool().length;
+  $('#or-cnt').textContent = n;
+  $('#or-cntl').textContent = n > 1 ? 'questions' : 'question';
+  $('#or-go').style.opacity = n ? '1' : '.4';
+  $('#or-cat').querySelectorAll('button').forEach(b => b.onclick = () => { buzz(6); qcat = b.dataset.c; drawOral(); });
+  $('#or-lvl').querySelectorAll('button').forEach(b => b.onclick = () => { buzz(6); qlvl = +b.dataset.l; drawOral(); });
+}
+$('#or-go').onclick = () => { if (qpool().length){ buzz(10); startQuiz(); } };
+
+function startQuiz(){
+  qdeck = qpool().slice().sort(() => Math.random() - .5);
+  qpos = 0; qgood = 0; qmiss = []; qdone = false;
+  document.documentElement.style.setProperty('--a', light(qcat === 'all' ? NEUTRAL : catOf(qcat).c));
+  $('#or-home').hidden = true; $('#or-run').hidden = false;
+  $('#or-next').textContent = 'Suivante';
+  $('#or-next').onclick = nextQ;
+  drawQ();
+}
+function drawQ(){
+  const q = qdeck[qpos], col = catOf(q[3]).c;
+  qlock = false;
+  $('#or-card').innerHTML = `<div class="qcard">
+    <i class="g" style="background:${mesh(col)}"></i><i class="gr"></i>
+    <span class="row1"><span class="chip">${esc(catOf(q[3]).t)}</span>
+      <span class="cnt">${qpos+1} / ${qdeck.length}</span></span>
+    <div class="qq">${q[0]}</div>
+    <div class="opts">${q[1].map((o,i) =>
+      `<button class="opt" data-i="${i}"><span class="k">${'ABC'[i]}</span><span>${o}</span></button>`).join('')}</div>
+    <div class="expl" hidden></div></div>`;
+  $('#or-prog').style.width = (qpos / qdeck.length * 100) + '%';
+  $('#or-next').style.opacity = '.45';
+  $('#or-card').querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.i));
+}
+function answer(i){
+  if (qlock) return;
+  qlock = true;
+  const q = qdeck[qpos], ok = i === q[2];
+  if (ok) qgood++; else qmiss.push(q);
+  buzz(ok ? 10 : 22);
+  $('#or-card').querySelectorAll('.opt').forEach((b,k) => {
+    if (k === q[2]) b.classList.add('good');
+    else if (k === i) b.classList.add('bad');
+    else b.classList.add('dim');
+  });
+  const e = $('#or-card').querySelector('.expl');
+  e.innerHTML = `<span class="vt ${ok?'ok':'ko'}">${ok ? 'Bonne réponse' : 'Raté'}</span>${q[5]}`
+    + (q[6] ? `<span class="flag">Tu t'étais trompé sur cette question au QCM du DS.</span>` : '');
+  e.hidden = false;
+  $('#or-next').style.opacity = '1';
+  $('#or-next').textContent = qpos === qdeck.length - 1 ? 'Voir le score' : 'Suivante';
+  e.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function nextQ(){
+  if (!qlock) return;
+  if (qpos < qdeck.length - 1){ qpos++; drawQ(); buzz(6); } else endQuiz();
+}
+function endQuiz(){
+  qdone = true; buzz(20);
+  $('#or-prog').style.width = '100%';
+  const n = qdeck.length, p = Math.round(qgood / n * 100);
+  const mot = p >= 90 ? 'Très solide.' : p >= 75 ? 'Bon niveau, quelques trous à combler.'
+            : p >= 50 ? 'La moitié tient. Refais les thèmes faibles.' : 'À retravailler sérieusement.';
+  const parThm = {};
+  qmiss.forEach(q => { parThm[q[3]] = (parThm[q[3]] || 0) + 1; });
+  const det = Object.keys(parThm).sort((a,b) => parThm[b] - parThm[a])
+    .map(k => `<b>${esc(catOf(k).t)}</b> — ${parThm[k]} erreur${parThm[k]>1?'s':''}`).join('<br>');
+  $('#or-card').innerHTML = `<div class="score">
+    <div class="n">${qgood}<span> / ${n}</span></div>
+    <div class="m">${mot}<br><span style="color:var(--muted)">Soit ${p} %, ou ${(qgood/n*20).toFixed(1)} / 20.</span></div>
+    ${det ? `<div class="d">À revoir :<br>${det}</div>` : ''}</div>`;
+  $('#or-next').textContent = 'Changer de thème';
+  $('#or-next').onclick = quitQuiz;
+}
+function quitQuiz(){
+  qdone = false;
+  $('#or-home').hidden = false; $('#or-run').hidden = true;
+  $('#or-next').onclick = nextQ;
+  drawOral();
+}
+$('#or-next').onclick = nextQ;
+$('#or-quit').onclick = quitQuiz;
+
 /* ---------- démarrage ---------- */
-drawHome(); drawPacks(); runSearch();
+drawHome(); drawPacks(); drawOral(); runSearch();
 history.replaceState({s:'home'}, '');
 if ('serviceWorker' in navigator)
   navigator.serviceWorker.register('sw.js').catch(()=>{});
