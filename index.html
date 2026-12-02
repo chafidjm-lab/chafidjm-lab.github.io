@@ -344,18 +344,30 @@ a{color:var(--a)}
 .score .d{font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.7;text-align:left}
 .score .d b{color:var(--ink);font-weight:620}
 
+
+/* ---------- fiches par chapitre ---------- */
+.fsec{margin-bottom:14px}
+.fsec:last-child{margin-bottom:4px}
+.fsec h4{font-size:14.5px;font-weight:750;letter-spacing:-.01em;margin:0 0 7px;color:var(--a)}
+.fsec ul{margin:0 0 0 17px;padding:0}
+.fsec li{font-size:14.5px;line-height:1.55;margin-bottom:6px;color:#dfe4ea}
+.fsec li b{font-weight:680;color:var(--ink)}
+.fwarn{font-size:12.5px;line-height:1.5;padding:11px 13px;border-radius:14px;margin-bottom:14px;
+  background:rgba(240,198,74,.1);border:1px solid rgba(240,198,74,.26);color:#f0d487}
+.fpg{font-size:11.5px;color:var(--muted);margin-top:2px}
+
 /* ---------- nav flottante ---------- */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));z-index:40;
   background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:34px;padding:5px;
   -webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);
   box-shadow:0 18px 44px -16px rgba(0,0,0,.9)}
 .navrow{display:flex;position:relative}
-.pill{position:absolute;top:0;bottom:0;left:0;width:25%;padding:0 3px;pointer-events:none;
+.pill{position:absolute;top:0;bottom:0;left:0;width:20%;padding:0 3px;pointer-events:none;
   transition:transform .42s cubic-bezier(.3,1.25,.4,1),opacity .25s}
 .pill i{display:block;height:100%;border-radius:28px;background:rgba(255,255,255,.13);
   border:1px solid rgba(255,255,255,.14)}
-.nav button{width:80px;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-size:10px;color:var(--muted);font-weight:580;position:relative;z-index:2;
+.nav button{width:68px;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:9.5px;color:var(--muted);font-weight:580;position:relative;z-index:2;white-space:nowrap;
   transition:color .3s var(--ease)}
 .nav button.on{color:#fff}
 .nav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;
@@ -450,11 +462,20 @@ a{color:var(--a)}
   </div>
 </div></div>
 
+<!-- FICHES -->
+<div class="screen" id="s-fich"><div class="wrap">
+  <p class="big" style="font-size:34px">Fiches</p>
+  <p class="sub">Les 12 chapitres du manuel, plan officiel et notions clés.</p>
+  <div id="fich-list"></div>
+  <p class="foot">Plan repris du sommaire des fiches ressource du manuel.</p>
+</div></div>
+
 <nav class="nav"><div class="navrow">
   <i class="pill" id="pill"><i></i></i>
   <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>Accueil</button>
   <button data-go="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Chercher</button>
   <button data-go="rev"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8 10h8M8 14h5"/></svg>Réviser</button>
+  <button data-go="fich"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg>Fiches</button>
   <button data-go="oral"><svg viewBox="0 0 24 24"><path d="M12 3.5a3 3 0 0 1 3 3V12a3 3 0 0 1-6 0V6.5a3 3 0 0 1 3-3Z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>Oral DCI</button>
 </div></nav>
 
@@ -784,6 +805,8 @@ const QCM=[
 ["Quelle est la logique de construction d'un prix de vente export ?",["Prix du marché local, moins la marge","Coût de revient export, plus la marge souhaitée, puis vérification face aux prix du marché local","Prix français, plus 20 %"],1,"prx",2,"Si le prix obtenu dépasse ce que le marché accepte, il faut revoir le mode de déploiement, l'Incoterm ou l'adaptation du produit."]
 ];
 
+const FICHES=[{"n": "1", "t": "La démarche marketing à l'international", "p": "17-22", "c": "#1d5bb8", "src": "qcm", "s": [{"t": "1. La démarche marketing", "i": ["Le <b>marketing d'étude</b> consiste à collecter des informations sur le marché cible.", "Il intervient <b>avant</b> le lancement du produit, pas après : c'est lui qui éclaire la décision."]}, {"t": "2. Le marketing stratégique", "i": ["Il vise les <b>objectifs à long terme</b>.", "Il enchaîne segmentation, ciblage, positionnement."]}, {"t": "3. Le marketing opérationnel", "i": ["Il repose sur le <b>marketing mix (4P)</b> : Produit, Prix, Place, Promotion.", "Dans les 4P, <b>Place = la distribution</b> (la communication, c'est Promotion)."]}, {"t": "4. Le marketing digital", "i": ["Quatre leviers : <b>Search, Social, Display, Mobile</b>.", "L'IA permet la <b>création de contenus multimodaux</b> ; elle automatise les workflows, elle ne les supprime pas."]}, {"t": "5. Le marketing international", "i": ["<b>Standardisation</b> : même offre partout, économies d'échelle.", "<b>Adaptation</b> : offre ajustée à chaque marché, coût plus élevé.", "<b>Stratégie glocale</b> : adapter légèrement une stratégie globale — la voie moyenne.", "Stratégies de prix : <b>écrémage</b> = prix supérieur · <b>pénétration</b> = prix bas · <b>alignement</b> = prix identique.", "<b>Distribution sélective</b> : choisir certains points de vente."]}]}, {"n": "2", "t": "La veille et le système d'information marketing", "p": "33-36", "c": "#13825f", "src": "cours", "s": [{"t": "1. Les principes et enjeux de l'intelligence économique", "i": ["Objectif : <b>fournir un avantage concurrentiel</b>.", "Collecter, analyser et protéger l'information stratégique."]}, {"t": "2. La veille internationale", "i": ["Quatre types : <b>commerciale</b> (clients, concurrents, prix) · <b>technologique</b> (innovations, brevets) · <b>environnementale</b> (contexte général) · <b>juridique</b> (normes, réglementation).", "La <b>veille concurrentielle</b> analyse l'offre des concurrents.", "Le <b>benchmarking</b> consiste à observer des secteurs <b>non concurrents</b> pour en tirer les meilleures pratiques.", "Outils : plateformes (Sindup), flux <b>RSS</b> en mode push avec un agrégateur (Feedly), <b>Netvibes</b>, <b>Website-Watcher</b>, <b>Google Alerts</b>, réseaux sociaux."]}, {"t": "3. Le système d'information marketing (SIM)", "i": ["Le SIM organise la <b>collecte, l'analyse et la diffusion</b> de l'information commerciale.", "Sources <b>internes</b> : base clients, états des ventes, commandes, stocks, données comptables.", "Sources <b>externes</b> : clients, fournisseurs, distributeurs, études de marché, presse professionnelle.", "Le <b>data mining</b> permet d'explorer de grandes quantités de données.", "Organismes : <b>Business France</b>, Team France Export, Douane, Bpifrance, CCEF · OMC, FMI, OCDE, Banque mondiale · <b>Access2Markets</b> (UE) · <b>Coface</b> (risque pays) · le MOCI."]}]}, {"n": "3", "t": "Le macro-environnement du marché cible : l'étude pays", "p": "49-53", "c": "#8338c4", "src": "qcm", "s": [{"t": "1. La méthodologie de l'étude pays et la matrice de sélection", "i": ["<b>APR</b> = <b>A</b>ccessibilité (physique, réglementaire, culturelle) · <b>P</b>otentialité (population, revenu, croissance du PIB, balance commerciale) · <b>R</b>isques (politique, affaires, économique).", "<b>PESTEL</b> analyse les <b>facteurs externes</b> : Politique, Économique, Socioculturel, Technologique, Environnemental, Légal.", "La <b>matrice de sélection</b> permet de choisir le pays le plus porteur : critères pondérés, notation, comparaison des scores."]}, {"t": "2. Les risques du marché cible", "i": ["Le <b>risque pays Coface</b> va de A1 (très faible) à E. <b>« D » = risque très élevé.</b>", "Les <b>risques environnementaux</b> peuvent affecter la chaîne d'approvisionnement."]}, {"t": "3. L'influence des enjeux internationaux", "i": ["Les <b>IDE entrants</b> indiquent le <b>taux d'ouverture</b> du pays (pas le chômage).", "Les <b>nouvelles routes de la soie</b> sont un projet <b>chinois</b>."]}]}, {"n": "4", "t": "Le micro-environnement du marché cible : l'offre", "p": "65-67", "c": "#c93a2e", "src": "qcm", "s": [{"t": "1. Les tendances du marché et l'analyse des offreurs", "i": ["La <b>concurrence directe</b> correspond à des produits <b>de même nature</b>.", "La position de <b>leader</b> = la plus forte part de marché.", "<b>PDM en valeur</b> = CA de l'entreprise / CA du marché. <b>PDM en volume</b> = quantités vendues / quantités du marché.", "Un <b>FCS</b> est un facteur indispensable pour réussir sur un marché.", "La stratégie <b>« me too »</b> consiste à copier le leader."]}, {"t": "2. L'analyse des produits proposés sur le marché", "i": ["Le <b>mapping</b> permet de visualiser le positionnement.", "Le <b>positionnement</b> correspond à la <b>perception</b> du produit par les consommateurs — pas à l'intention du vendeur."]}]}, {"n": "5", "t": "Le micro-environnement du marché cible : la demande", "p": "83-89", "c": "#b8601a", "src": "qcm", "s": [{"t": "1. La demande", "i": ["Le <b>prescripteur influence</b> l'achat : il n'achète pas et ne paye pas.", "La <b>segmentation BtoB</b> se fait selon le secteur d'activité, la taille, la zone — pas le style de vie."]}, {"t": "2. L'analyse quantitative de la demande", "i": ["<b>Taux de pénétration</b> = nombre d'acheteurs / demande théorique.", "On distingue consommateurs actuels, non-consommateurs relatifs et absolus."]}, {"t": "3. L'évolution et la prévision de la demande", "i": ["Prévoir la demande à partir des tendances passées et des facteurs d'évolution du marché."]}, {"t": "4. L'analyse qualitative de la demande", "i": ["La <b>pyramide de Maslow</b> classe les besoins du plus vital au plus personnel.", "Motivation <b>hédoniste</b> = se faire plaisir · <b>oblative</b> = faire plaisir aux autres · <b>auto-expression</b> = affirmer son statut.", "Les <b>achats impulsifs</b> ne nécessitent aucune réflexion.", "Le <b>lead scoring</b> consiste à noter les prospects pour prioriser l'effort commercial."]}]}, {"n": "6", "t": "Les circuits et réseaux de distribution", "p": "101-104", "c": "#0f7280", "src": "qcm", "s": [{"t": "1. Les stratégies et réseaux de distribution", "i": ["<b>Intensive</b> : couverture maximale. <b>Sélective</b> : certains points de vente choisis. <b>Exclusive</b> : exclusivité territoriale."]}, {"t": "2. Les canaux de distribution", "i": ["L'<b>exportation directe</b> permet une maîtrise totale, mais tous les risques restent chez l'exportateur.", "Le <b>concessionnaire</b> achète et revend <b>avec exclusivité</b>.", "La <b>distribution multicanal</b> permet de diversifier les modes de distribution."]}, {"t": "3. Les circuits de distribution", "i": ["<b>Direct</b> : aucun intermédiaire. <b>Court</b> : un seul. <b>Long</b> : plusieurs.", "Le choix du mode d'accès dépend aussi des <b>contraintes du produit</b> (périssable, volumineux, technique)."]}]}, {"n": "7", "t": "Le diagnostic export et l'étude de faisabilité", "p": "117-120", "c": "#8a3a62", "src": "cours", "s": [{"t": "1. Le processus de développement à l'international", "i": ["Diagnostic → sélection du marché → étude du marché retenu → mode de déploiement → adaptation du mix → prospection."]}, {"t": "2. Le diagnostic interne", "i": ["Quatre volets : <b>technique</b> (capacité de production, normes, stockage, SAV) · <b>commercial</b> (cycle de vie, marques et brevets, notoriété, PDM en France) · <b>humain</b> (personnel, langues, compétences douane et paiement, implication de la direction) · <b>financier</b> (CA et rentabilité, trésorerie, endettement, budget export).", "Présentation en tableau <b>Forces / Faiblesses</b> à quatre lignes, suivi d'une <b>conclusion</b>.", "Ne pas oublier : la capacité des <b>fournisseurs</b> à suivre si la production augmente."]}, {"t": "3. Le diagnostic export", "i": ["Diagnostic externe par <b>PESTEL</b> ou <b>APR</b>, rempli en Opportunités / Menaces.", "Le <b>SWOT</b> croise interne et externe. Quatre stratégies : <b>offensive</b> (forces × opportunités), <b>défensive</b> (forces × menaces), <b>d'ajustement</b> (faiblesses × opportunités), <b>de survie</b> (faiblesses × menaces)."]}, {"t": "4. L'étude de faisabilité", "i": ["Elle vise à <b>analyser la rentabilité</b> du projet.", "L'<b>étude sectorielle</b> en quatre blocs : <b>l'offre</b> (concurrents, production, importations, prix) · <b>la demande</b> (consommation, segments, attentes, freins, culture) · <b>la distribution</b> (circuits, marges, distributeurs) · <b>l'environnement</b> (réglementation, normes, droits de douane).", "Le diagnostic export doit être <b>mis à jour régulièrement</b>."]}]}, {"n": "8", "t": "L'adaptation de l'offre au marché cible", "p": "131-133", "c": "#24508f", "src": "qcm", "s": [{"t": "1. Les composantes du produit", "i": ["Le <b>conditionnement primaire</b> est la première enveloppe du produit.", "La <b>marque</b> doit être <b>licite</b>, distinctive et non déceptive.", "La <b>qualité subjective</b> dépend de la perception du client ; la qualité objective se mesure par les normes.", "Le <b>cycle de vie</b> comprend <b>4 phases</b> : lancement, croissance, maturité, déclin.", "Le dépôt de marque à l'<b>EUIPO</b> protège dans les <b>27 pays</b> de l'UE."]}, {"t": "2. La standardisation ou l'adaptation de l'offre produit", "i": ["<b>Standardiser</b> : économies d'échelle, mais spécificités locales ignorées.", "<b>Adapter</b> : meilleure acceptation, coût plus élevé.", "<b>Glocalisation</b> : adapter légèrement une stratégie globale."]}]}, {"n": "9", "t": "La politique de prix", "p": "149-152", "c": "#a8332f", "src": "qcm", "s": [{"t": "1. Les stratégies de prix", "i": ["<b>Écrémage</b> : prix <b>élevé</b>, viser le haut de gamme et la marge.", "<b>Pénétration</b> : prix bas pour conquérir vite des parts de marché.", "<b>Alignement</b> : prix identique à celui des concurrents."]}, {"t": "2. La fixation du prix de vente export : les contraintes internes", "i": ["Le <b>coût de revient</b> inclut les coûts <b>directs et indirects</b>.", "<b>Marge brute = PV − coût d'achat</b> (avec le coût de revient, on obtient le résultat, pas la marge).", "Le <b>seuil de rentabilité</b> est le CA minimum pour être rentable.", "Le coût de revient export dépend de l'<b>Incoterm</b> : il fixe jusqu'où le vendeur supporte les frais."]}, {"t": "3. Le prix, variable soumise à des contraintes externes", "i": ["Le <b>prix psychologique</b> est celui que le marché accepte : il <b>ne peut pas</b> être inférieur au coût de revient, sinon on vend à perte.", "Autres contraintes : concurrence locale, réglementation, droits de douane, parité monétaire."]}]}, {"n": "10", "t": "La politique de déploiement sur le marché cible", "p": "165-167", "c": "#1a6f9e", "src": "cours", "s": [{"t": "1. Les critères du mode de déploiement à l'étranger", "i": ["Trois degrés de maîtrise : <b>sous-traitée</b> (par intermédiaire — risque faible, accès rapide, mais perte de contrôle et de contact client) · <b>concertée</b> (coopération — risques et frais partagés, mais bénéfices partagés) · <b>contrôlée / intégrée</b> (maîtrise totale du marchéage, relation directe, marges élevées, mais investissements et risques élevés).", "Le choix dépend des ressources, du risque acceptable et du degré de contrôle souhaité."]}, {"t": "2. Les modalités de déploiement", "i": ["<b>Contrôlée :</b> exportation directe depuis la France · <b>V.I.E</b> (18 à 28 ans, 6 à 24 mois, géré par Business France) · force de vente directe (salarié) · <b>agent commercial</b> (mandataire indépendant, commission sur prix EXW ou FOB) · <b>succursale</b> (sans personnalité juridique) · <b>filiale de distribution</b> (personnalité juridique propre : achète, stocke, revend, facture, SAV) · filiale de production.", "<b>Concertée :</b> <b>groupement d'exportateurs</b> · <b>portage (piggy back)</b> — un grand groupe met son réseau à disposition d'une PME contre commission.", "<b>Sous-traitée :</b> importateur-distributeur, commissionnaire, société de commerce international."]}]}, {"n": "11", "t": "Les éléments d'appréciation d'un partenaire", "p": "179-184", "c": "#7a5c1f", "src": "cours", "s": [{"t": "1. Les organismes de soutien à l'export", "i": ["<b>Team France Export</b> (guichet unique) · <b>Business France</b> (fiches marché, mise en relation, V.I.E) · <b>Bpifrance</b> (financement, assurance prospection) · <b>Douane</b> · <b>CCI</b> et CCI France International · <b>CCEF</b> · les Régions.", "International : OMC, FMI, OCDE, Banque mondiale. Privé : <b>Coface</b>, Euler Hermes."]}, {"t": "2. L'évaluation des compétences du partenaire", "i": ["Trois volets à vérifier : son <b>entreprise</b> (statut, ancienneté, dirigeants) · son <b>activité</b> (gamme, zone, clients, positionnement) · sa <b>santé financière</b>."]}, {"t": "3. L'analyse du bilan", "i": ["Le bilan donne un aperçu du <b>patrimoine</b> et de la <b>structure financière</b>. Actif = ce qu'on possède ; passif = comment on l'a financé.", "<b>Bilan fonctionnel :</b> <b>FRNG</b> = passif stable − actif stable · <b>BFR</b> = actif circulant − passif circulant · <b>Trésorerie nette</b> = FRNG − BFR.", "Deux règles : <b>FRNG &gt; 0</b> et <b>FRNG &gt; BFR</b>.", "Trésorerie négative : augmenter les ressources stables ou baisser le BFR (délais fournisseurs plus longs, délais clients plus courts)."]}, {"t": "4. L'analyse du compte de résultat", "i": ["Trois niveaux : exploitation, financier, exceptionnel. Résultat = produits − charges.", "<b>Marge commerciale</b> = ventes de marchandises − achats de marchandises.", "<b>Valeur ajoutée</b> = marge commerciale − autres achats et charges externes : la richesse brute créée, répartie entre le travail, le capital et l'État.", "<b>EBE</b> = valeur ajoutée − (impôts et taxes + charges de personnel).", "<b>Taux de marge</b> = marge / coût d'achat · <b>taux de marque</b> = marge / ventes."]}, {"t": "5. Le diagnostic financier", "i": ["<b>Autonomie financière</b> = capitaux propres / total du bilan — norme <b>&gt; 0,2</b>.", "<b>Indépendance financière</b> = capitaux propres / capitaux permanents — norme <b>&gt; 0,5</b>.", "<b>Endettement</b> = total des emprunts / total du bilan — norme <b>&lt; 0,5</b>. Au-delà, les banquiers se méfient."]}]}, {"n": "12", "t": "Préparer la prospection", "p": "197-200", "c": "#1f7a5c", "src": "cours", "s": [{"t": "1. Le plan de prospection", "i": ["Il répond à cinq questions : quelles <b>cibles</b> (hiérarchisées) · quels <b>objectifs</b> (chiffrés et datés) · quelles <b>actions</b> (emailing, téléphone, salons, missions, échantillons) · quel <b>budget</b> · quel <b>suivi</b>.", "Il se termine par un <b>tableau de bord</b> : colonnes Objectif / Réalisé / <b>Écart</b>, avec une action corrective."]}, {"t": "2. L'identification et la qualification des prospects", "i": ["Un contact devient <b>prospect qualifié</b> quand on connaît : son activité et sa gamme, sa taille et sa zone, ses clients, son positionnement, son <b>décisionnaire</b>, sa <b>solvabilité</b> et son intérêt réel.", "Sources : Business France, Kompass, LinkedIn, annuaires de salons, CCI, fiches Coface."]}, {"t": "3. Le budget prospection", "i": ["Déplacements et séjours · salaires et charges pendant les déplacements · études de marché · conseils juridiques · publicité · création de site · adaptation du produit · foires, salons et missions."]}, {"t": "4. Les aides financières à la prospection", "i": ["<b>Assurance prospection Bpifrance.</b> Double intérêt : <b>soutien de trésorerie</b> immédiat et <b>assurance contre l'échec commercial</b>.", "Conditions : TPE, PME et ETI · CA &lt; 500 M€ · budget de prospection ≥ 30 000 €.", "<b>Quotité garantie : 65 %</b> des dépenses éligibles. Versement d'une première tranche de <b>50 % à la signature</b>, le solde à la fin.", "Trois périodes : prospection <b>2 ou 3 ans</b> → franchise <b>2 ans</b> → remboursement sur <b>3 ou 4 ans</b>.", "Remboursement : minimum forfaitaire de <b>30 %</b> de l'avance, puis un complément calculé sur le <b>CA export réalisé dans la zone garantie</b>. <b>En cas d'échec, le reste est pris en charge.</b>", "Autres dispositifs : Team France Export, chèque relance export et équivalents régionaux, aides des Régions, V.I.E (lui-même finançable par l'assurance prospection)."]}]}];
+
 /* ---------- données ---------- */
 const DEADLINES = [
  {d:"2026-12-02", t:"Devoir sur table de RCI", s:"L'entretien commercial, chapitre 8", go:"rci"},
@@ -831,7 +854,7 @@ const pct = () => {
 };
 
 /* ---------- navigation ---------- */
-const ORDER = {home:0, search:1, rev:2, oral:3, mat:1.5};
+const ORDER = {home:0, search:1, rev:2, fich:3, oral:4, mat:1.5};
 let screen = 'home', matId = null;
 function show(s, push){
   const dir = ORDER[s] >= ORDER[screen] ? 'fwd' : 'bwd';
@@ -840,7 +863,7 @@ function show(s, push){
   el.classList.add('on');
   if (screen !== s) el.classList.add(dir);
   screen = s;
-  const idx = {home:0, search:1, rev:2, oral:3}[s];
+  const idx = {home:0, search:1, rev:2, fich:3, oral:4}[s];
   $('#pill').style.opacity = idx === undefined ? '0' : '1';
   if (idx !== undefined) $('#pill').style.transform = 'translateX(' + (idx*100) + '%)';
   document.querySelectorAll('.nav button').forEach(b =>
@@ -849,7 +872,8 @@ function show(s, push){
   $('#back').hidden = !isMat;
   $('#orb').hidden = isMat;
   $('#title').textContent = isMat ? DATA.find(x=>x.id===matId).short
-    : s === 'search' ? 'Recherche' : s === 'rev' ? 'Révision' : s === 'oral' ? 'Oral DCI' : 'BTS CI 2';
+    : s === 'search' ? 'Recherche' : s === 'rev' ? 'Révision' : s === 'oral' ? 'Oral DCI'
+    : s === 'fich' ? 'Fiches DCI' : 'BTS CI 2';
   if (!isMat) document.documentElement.style.removeProperty('--a');
   window.scrollTo(0,0);
   if (push !== false) history.pushState({s, m:matId}, '');
@@ -952,6 +976,7 @@ function openMat(id, push){
         bd.style.maxHeight = bd.scrollHeight + 'px';
         const te = () => { bd.style.maxHeight = 'none'; bd.removeEventListener('transitionend', te); };
         bd.addEventListener('transitionend', te);
+        setTimeout(te, 600);
         setTimeout(() => ch.scrollIntoView({behavior:'smooth', block:'start'}), 90);
       }
     };
@@ -1193,8 +1218,46 @@ function quitQuiz(){
 $('#or-next').onclick = nextQ;
 $('#or-quit').onclick = quitQuiz;
 
+
+/* ---------- fiches par chapitre ---------- */
+function drawFiches(){
+  $('#fich-list').innerHTML = FICHES.map((f,k) => `
+    <div class="ch" data-k="${k}" style="--i:${k}">
+      <button><span class="num" style="background:${mesh(f.c)}">${f.n}</span>
+        <span class="ti"><b>${esc(f.t)}</b><span>pages ${esc(f.p)}</span></span>
+        <span class="chev">›</span></button>
+      <div class="body"><div class="bodyin">
+        ${f.src === 'qcm' ? `<div class="fwarn">Pas de fiche méthode du prof dans l'export Pronote pour ce chapitre.
+          Notions vérifiées par le QCM du DS et le sommaire du manuel — complète avec ton classeur.</div>` : ''}
+        ${f.s.map(sec => `<div class="fsec"><h4>${esc(sec.t)}</h4>
+          <ul>${sec.i.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}
+      </div></div>
+    </div>`).join('');
+  $('#fich-list').querySelectorAll('.ch').forEach(ch => {
+    const f = FICHES[+ch.dataset.k], bd = ch.querySelector('.body');
+    ch.querySelector('button').onclick = () => {
+      buzz(6);
+      document.documentElement.style.setProperty('--a', light(f.c));
+      if (ch.classList.contains('open')){
+        bd.style.maxHeight = bd.scrollHeight + 'px';
+        requestAnimationFrame(() => { bd.style.maxHeight = '0px'; ch.classList.remove('open'); });
+      } else {
+        $('#fich-list').querySelectorAll('.ch.open').forEach(o => {
+          o.classList.remove('open'); o.querySelector('.body').style.maxHeight = '0px';
+        });
+        ch.classList.add('open');
+        bd.style.maxHeight = bd.scrollHeight + 'px';
+        const te = () => { bd.style.maxHeight = 'none'; bd.removeEventListener('transitionend', te); };
+        bd.addEventListener('transitionend', te);
+        setTimeout(te, 600);
+        setTimeout(() => ch.scrollIntoView({behavior:'smooth', block:'start'}), 90);
+      }
+    };
+  });
+}
+
 /* ---------- démarrage ---------- */
-drawHome(); drawPacks(); drawOral(); runSearch();
+drawHome(); drawPacks(); drawOral(); drawFiches(); runSearch();
 history.replaceState({s:'home'}, '');
 if ('serviceWorker' in navigator)
   navigator.serviceWorker.register('sw.js').catch(()=>{});
