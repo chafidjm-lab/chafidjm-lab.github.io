@@ -262,27 +262,27 @@ a{color:var(--a)}
 .startbar .nb span{font-size:11.5px;color:var(--muted)}
 .startbar .btn-y{flex:1}
 
-.flip{perspective:1500px;margin-bottom:16px}
-.flip .inner{display:grid;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.3,.9,.28,1)}
-.flip.on .inner{transform:rotateY(180deg)}
-.face{grid-area:1/1;background:rgba(255,255,255,.04);-webkit-backface-visibility:hidden;backface-visibility:hidden;
-  border-radius:28px;padding:18px 19px 22px;min-height:330px;display:flex;flex-direction:column;
-  position:relative;overflow:hidden;border:1px solid var(--line)}
-.face i.g{position:absolute;inset:0;z-index:0;opacity:.8}
-.face i.gr{position:absolute;inset:0;z-index:1;opacity:.4;
+.rcard{border-radius:28px;padding:20px 19px 22px;min-height:260px;display:flex;flex-direction:column;
+  position:relative;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  margin-bottom:16px;animation:pop .4s var(--ease) both}
+.rcard i.g{position:absolute;inset:0;z-index:0;opacity:.8}
+.rcard i.gr{position:absolute;inset:0;z-index:1;opacity:.4;
   background-image:radial-gradient(circle,rgba(255,255,255,.5) .9px,transparent .9px);background-size:17px 17px;
   -webkit-mask-image:linear-gradient(145deg,#000,transparent 62%);mask-image:linear-gradient(145deg,#000,transparent 62%)}
-.face>*{position:relative;z-index:3}
-.face.back{transform:rotateY(180deg)}
-.face .row1{display:flex;align-items:center;gap:9px;margin-bottom:auto}
-.face .cnt{font-size:11.5px;opacity:.8;font-weight:600}
-.face .q{font-size:27px;font-weight:780;letter-spacing:-.035em;line-height:1.05;margin:22px 0 0}
-.face .ln{height:1px;background:rgba(255,255,255,.3);margin:16px 0 13px}
-.face .lb{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.13em;opacity:.7;margin-bottom:6px}
-.face .a{font-size:16px;line-height:1.55;font-weight:450}
-.face .a b{font-weight:700}
-.face .hintz{font-size:10.5px;opacity:.6;margin-top:14px;animation:breathe 2.8s ease-in-out infinite}
+.rcard>*{position:relative;z-index:3}
+.rcard .row1{display:flex;align-items:center;gap:9px}
+.rcard .cnt{font-size:11.5px;opacity:.8;font-weight:600;margin-left:auto}
+.rcard .q{font-size:25px;font-weight:780;letter-spacing:-.03em;line-height:1.1;margin:20px 0 0}
+.rcard .hintz{font-size:10.5px;opacity:.6;margin-top:14px;animation:breathe 2.8s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.35}50%{opacity:.85}}
+.rcard .ans{max-height:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .35s var(--ease);opacity:0}
+.rcard.show .ans{max-height:1200px;opacity:1}
+.rcard .ans .in{margin-top:18px;padding:16px 17px;border-radius:19px;
+  background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.14)}
+.rcard .lb{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;
+  opacity:.72;margin-bottom:8px}
+.rcard .a{font-size:16.5px;line-height:1.6;font-weight:420;color:#fff}
+.rcard .a b{font-weight:720}
 .rev-nav{display:flex;gap:10px;align-items:center}
 .rbtn{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:18px;
   background:var(--glass);border:1px solid var(--line);
@@ -416,10 +416,7 @@ a{color:var(--a)}
   </div>
   <div id="rev-run" hidden>
     <div class="rev-bar"><i id="rev-prog"></i></div>
-    <div class="flip" id="flip"><div class="inner">
-      <div class="face front" id="face-f"></div>
-      <div class="face back" id="face-b"></div>
-    </div></div>
+    <div class="rcard" id="rcard"></div>
     <div class="rev-nav">
       <button class="rbtn" id="rev-quit" aria-label="Changer de paquet">↺</button>
       <button class="btn-y" id="rev-flip">Voir la réponse</button>
@@ -627,7 +624,7 @@ const CARDS=[
 ["Comment se couvrir du risque de change ?","Facturer en euros, acheter une <b>couverture à terme</b>, utiliser une <b>option de change</b>, ou compenser par des flux en sens inverse.","moi",3]
 ];
 
-const QCAT=[{id:"mkt",t:"Marketing international",c:"#1d4e89"},{id:"vei",t:"Veille et SIM",c:"#17775a"},{id:"pay",t:"Étude pays",c:"#5a3d9e"},{id:"pdm",t:"Concurrence et parts de marché",c:"#b8402a"},{id:"dem",t:"La demande",c:"#b5611a"},{id:"dis",t:"Distribution",c:"#0f7280"},{id:"dia",t:"Diagnostic et dossier export",c:"#8a3a62"},{id:"pro",t:"Offre produit",c:"#24508f"},{id:"prx",t:"Politique de prix",c:"#a8332f"},{id:"rnt",t:"Seuil de rentabilité",c:"#2f6f8f"},{id:"sou",t:"Organismes de soutien à l'export",c:"#2f7f4f"},{id:"ora",t:"L'oral : méthode et règlement",c:"#6b4fa8"}];
+const QCAT=[{id:"mkt",t:"Marketing international",c:"#1d4e89"},{id:"vei",t:"Veille et SIM",c:"#17775a"},{id:"pay",t:"Étude pays",c:"#5a3d9e"},{id:"pdm",t:"Concurrence et parts de marché",c:"#b8402a"},{id:"dem",t:"La demande",c:"#b5611a"},{id:"dis",t:"Distribution",c:"#0f7280"},{id:"dia",t:"Diagnostic et dossier export",c:"#8a3a62"},{id:"pro",t:"Offre produit",c:"#24508f"},{id:"prx",t:"Politique de prix",c:"#a8332f"},{id:"rnt",t:"Seuil de rentabilité",c:"#2f6f8f"},{id:"sou",t:"Organismes de soutien à l'export",c:"#2f7f4f"},{id:"dep",t:"Modes de déploiement",c:"#1a6f9e"},{id:"fin",t:"Partenaire et analyse financière",c:"#7a5c1f"},{id:"psp",t:"Prospection et financement",c:"#1f7a5c"},{id:"ora",t:"L'oral : méthode et règlement",c:"#6b4fa8"}];
 const QCM=[
 ["Le marketing d'étude consiste principalement à :",["Définir le positionnement","Collecter des informations sur le marché cible","Fixer le prix export"],1,"mkt",1,"Le marketing d'étude, c'est la phase de collecte : on recueille l'information sur le marché avant de décider quoi que ce soit."],
 ["Le marketing stratégique vise :",["Les objectifs à long terme","Les actions commerciales immédiates","La fixation du prix"],0,"mkt",1,"Stratégique = long terme (segmentation, ciblage, positionnement). Les actions immédiates, c'est l'opérationnel."],
@@ -734,7 +731,57 @@ const QCM=[
 ["Quelle est la différence entre segmentation et ciblage ?",["Aucune, ce sont deux mots pour la même chose","La segmentation découpe le marché, le ciblage choisit les segments retenus","La segmentation choisit les clients, le ciblage découpe le marché"],1,"mkt",2,"On découpe d'abord en segments homogènes, puis on décide lesquels on attaque, puis on se positionne. Segmentation, ciblage, positionnement."],
 ["Une stratégie de pénétration consiste à :",["Fixer un prix élevé pour viser le haut de gamme","Fixer un prix bas pour conquérir rapidement des parts de marché","S'aligner sur le prix des concurrents"],1,"mkt",2,"Prix bas, volumes rapides, parts de marché prises vite. L'inverse de l'écrémage."],
 ["Qu'est-ce que la standardisation d'une offre à l'international ?",["Proposer la même offre sur tous les marchés","Adapter l'offre à chaque pays","Vendre uniquement dans l'Union européenne"],0,"mkt",1,"Elle réduit les coûts par les économies d'échelle, mais ignore les spécificités locales. L'adaptation fait l'inverse."],
-["Quel est l'intérêt d'une étude de faisabilité avant un lancement export ?",["Vérifier que le projet est tenable techniquement, commercialement et financièrement","Fixer le prix de vente définitif","Choisir le transporteur"],0,"dia",1,"C'est le filtre avant d'engager des moyens : si l'un des trois volets ne tient pas, le projet s'arrête là."]
+["Quel est l'intérêt d'une étude de faisabilité avant un lancement export ?",["Vérifier que le projet est tenable techniquement, commercialement et financièrement","Fixer le prix de vente définitif","Choisir le transporteur"],0,"dia",1,"C'est le filtre avant d'engager des moyens : si l'un des trois volets ne tient pas, le projet s'arrête là."],
+["Présentez la démarche d'un projet export, de A à Z.",["Prospection, puis étude de marché, puis diagnostic","Diagnostic export, sélection du marché, étude du marché retenu, mode de déploiement, adaptation du mix, plan de prospection","Choix du pays, puis fixation du prix, puis recherche de clients"],1,"dia",1,"C'est le fil conducteur de tout le programme. Si tu sais le dérouler, tu peux raccrocher n'importe quelle question du jury à une étape précise."],
+["Que croise le diagnostic export ?",["Les concurrents et les clients","Ce que l'entreprise sait faire et ce que le marché propose","Le prix de vente et le coût de revient"],1,"dia",1,"Interne (ce que l'entreprise sait faire) et externe (ce que le marché propose), pour en déduire une stratégie. C'est le cœur de toute étude de faisabilité."],
+["Quels sont les quatre volets du diagnostic interne ?",["Technique, commercial, humain, financier","Produit, prix, place, promotion","Politique, économique, social, technologique"],0,"dia",1,"Technique : peut-elle produire assez ? Commercial : a-t-elle des avantages compétitifs ? Humain : a-t-elle les compétences ? Financier : a-t-elle les moyens ?"],
+["Sous quelle forme se présente le diagnostic interne ?",["Un tableau Forces / Faiblesses à quatre lignes, suivi d'une conclusion","Un tableau Opportunités / Menaces","Un graphique en radar"],0,"dia",2,"Quatre lignes : techniques, commerciaux, humains, financiers. Et surtout une conclusion — un tableau sans conclusion ne vaut rien devant un jury."],
+["Dans le volet technique du diagnostic interne, qu'est-ce qu'on oublie souvent de vérifier ?",["La notoriété de la marque","La capacité des fournisseurs à suivre si la production augmente","Le taux de change"],1,"dia",3,"Exporter veut dire produire plus. Si les fournisseurs ne suivent pas, tout le reste s'écroule. C'est le genre de détail qui fait la différence à l'oral."],
+["Quelle est la différence entre PESTEL et APR ?",["PESTEL analyse l'interne, APR l'externe","Les deux décrivent l'environnement pays, mais APR est orienté décision export","PESTEL est quantitatif, APR est qualitatif"],1,"pay",2,"PESTEL balaie six domaines de l'environnement. APR trie directement selon ce qui compte pour décider d'exporter : Accessibilité, Potentialité, Risques."],
+["Que recouvre l'Accessibilité dans la méthode APR ?",["Uniquement la distance géographique","Physique, réglementaire et culturelle","Le niveau de revenu de la population"],1,"pay",2,"Physique : distance, infrastructures. Réglementaire : normes, barrières tarifaires et non tarifaires, accords avec la France. Culturelle : langue, habitudes de consommation, proximité."],
+["Que regarde-t-on dans la Potentialité d'un marché ?",["Population, revenu par habitant, croissance du PIB, balance commerciale, présence de produits français","Le risque politique et l'environnement des affaires","Les normes et les barrières douanières"],0,"pay",2,"La potentialité mesure si le marché peut absorber le produit. Le risque politique relève du R, les normes de l'Accessibilité réglementaire."],
+["Comment choisit-on le pays cible parmi plusieurs candidats ?",["On prend le plus grand marché","Par une matrice de sélection : critères pondérés, notation, comparaison des scores","On suit les concurrents"],1,"pay",1,"Le pays retenu n'est pas le plus gros marché, c'est celui qui colle aux ressources et à la stratégie de l'entreprise. La pondération traduit cette stratégie."],
+["Quels sont les quatre blocs d'une étude sectorielle ?",["Produit, prix, distribution, communication","L'offre, la demande, la distribution, l'environnement","Forces, faiblesses, opportunités, menaces"],1,"dia",2,"L'offre : qui sont les concurrents. La demande : le produit est-il accepté. La distribution : quels circuits privilégier. L'environnement : ce qui contraint."],
+["Dans l'étude de la demande, que cherche-t-on côté qualitatif ?",["La consommation en valeur et en volume","Attentes, besoins, motivations, freins, comportements d'achat, différences culturelles","Les parts de marché des concurrents"],1,"dia",2,"Le quantitatif donne la taille, le qualitatif dit si le produit sera accepté. L'image des produits français en fait partie."],
+["Quelles sont les quatre stratégies issues d'un SWOT ?",["Offensive, défensive, d'ajustement, de survie","Intensive, sélective, exclusive, multicanal","Écrémage, pénétration, alignement, glocalisation"],0,"dia",2,"Offensive = forces × opportunités. Défensive = forces × menaces. Ajustement = faiblesses × opportunités. Survie ou retrait = faiblesses × menaces."],
+["Quels sont les trois degrés de maîtrise du déploiement ?",["Directe, indirecte, mixte","Sous-traitée, concertée, contrôlée","Nationale, européenne, mondiale"],1,"dep",1,"Sous-traitée : maîtrise faible, risque porté par le partenaire. Concertée : coopération, risques et frais partagés. Contrôlée : maîtrise totale, investissement lourd."],
+["Quel est le principal inconvénient de l'exportation sous-traitée ?",["Un investissement trop lourd","La perte de contrôle, la dépendance et la perte de contact avec la clientèle","L'impossibilité d'accéder rapidement au marché"],1,"dep",2,"Son avantage est justement l'inverse : risque faible, ressources limitées, accès rapide. Mais on délègue la relation client."],
+["Qu'apporte l'exportation contrôlée intégrée ?",["Des risques partagés avec un partenaire","La maîtrise totale du marchéage, la relation directe au client, des marges élevées et la protection de la propriété intellectuelle","Un accès rapide au marché à coût réduit"],1,"dep",2,"En contrepartie : investissements et risques élevés. C'est le mode réservé aux entreprises qui en ont les moyens."],
+["Quelle est la différence entre un agent commercial et un importateur-distributeur ?",["L'agent achète et revend, le distributeur est salarié","L'agent est mandataire et agit au nom de l'entreprise contre commission ; le distributeur achète, stocke et revend pour son compte","Il n'y a aucune différence juridique"],1,"dep",2,"Avec l'agent, l'exportateur garde la maîtrise de sa politique commerciale mais assure logistique et ADV. Avec le distributeur, il perd le contact client mais se décharge du risque et du stock."],
+["Sur quelle base est rémunéré un agent commercial ?",["Un salaire fixe","Une commission, sur le prix EXW ou FOB","Une participation aux bénéfices"],1,"dep",3,"C'est un mandataire indépendant, pas un salarié. La base de calcul de la commission se négocie et figure au contrat."],
+["Qu'est-ce qu'une succursale ?",["Un service expatrié sans personnalité juridique","Une société de droit local contrôlée par la maison mère","Un intermédiaire indépendant"],0,"dep",3,"Sans personnalité juridique : le risque financier reste intégralement à la charge de la maison mère. La filiale, elle, a sa propre personnalité juridique."],
+["Que fait une filiale de distribution ?",["Elle produit sur place","Elle achète, stocke, revend, facture, recouvre et assure le SAV","Elle se contente de prospecter"],1,"dep",2,"Elle a sa personnalité juridique propre. Maîtrise fine du marché, mais investissement lourd et dépendance au droit local."],
+["Qu'est-ce que le portage, ou piggy back ?",["Un transport combiné rail-route","Un grand groupe met son réseau commercial à disposition d'une PME contre une commission","Une alliance entre deux PME concurrentes"],1,"dep",2,"C'est une forme d'exportation concertée : la PME accède à un réseau qu'elle ne pourrait pas financer seule."],
+["Qu'est-ce qu'un groupement d'exportateurs ?",["Plusieurs entreprises visant le même marché mettent en commun leur activité export","Un syndicat professionnel","Une filiale commune de production"],0,"dep",2,"Synergie, partage des coûts, pouvoir de négociation renforcé. En contrepartie, le nombre de participants est limité et les règles sont strictes."],
+["Quelles sont les conditions du V.I.E ?",["De 18 à 28 ans, 6 à 24 mois, géré par Business France","De 21 à 30 ans, 12 mois minimum, géré par Bpifrance","Sans condition d'âge, géré par les CCI"],0,"dep",2,"Le V.I.E apporte les compétences d'un jeune diplômé et un atout culturel et linguistique, mais il n'offre pas de stabilité dans la durée."],
+["Que vérifie-t-on avant de signer avec un partenaire étranger ?",["Uniquement sa santé financière","Son entreprise, son activité et sa santé financière","Sa notoriété sur les réseaux sociaux"],1,"fin",1,"Trois volets. On ne signe jamais sur la seule bonne impression faite sur un salon."],
+["Que donne le bilan comptable ?",["Le détail des ventes de l'année","Un aperçu du patrimoine et de la structure financière","Le résultat par produit"],1,"fin",1,"Établi une fois par an. À l'actif, ce que l'entreprise possède ; au passif, comment elle l'a financé."],
+["Comment calcule-t-on le fonds de roulement net global ?",["Actif circulant − passif circulant","Passif stable − actif stable","Trésorerie active − trésorerie passive"],1,"fin",3,"FRNG = ressources stables − emplois stables. Il doit être positif : les actifs immobilisés doivent être financés par des ressources stables."],
+["Comment calcule-t-on le besoin en fonds de roulement ?",["Actif circulant − passif circulant","Capitaux propres − dettes","Produits − charges"],0,"fin",3,"Le BFR naît du cycle d'exploitation et se renouvelle en permanence. Son niveau étant stable, il doit être financé par des ressources stables."],
+["Quelle est la relation entre FRNG, BFR et trésorerie ?",["Trésorerie = FRNG + BFR","Trésorerie nette = FRNG − BFR","Trésorerie = BFR − FRNG"],1,"fin",3,"C'est aussi trésorerie active − trésorerie passive. Les deux calculs doivent donner le même résultat : c'est le contrôle de cohérence."],
+["Que faire si la trésorerie d'un partenaire est négative ?",["Rien, c'est normal à l'international","Augmenter les ressources stables ou baisser le BFR","Augmenter les stocks"],1,"fin",3,"Ressources stables : emprunts long terme, apport en capital. Baisser le BFR : allonger les délais fournisseurs, raccourcir les délais clients. Une trésorerie négative signifie un recours à des découverts coûteux."],
+["Que mesure la valeur ajoutée ?",["Le bénéfice net","La richesse brute créée, répartie entre le travail, le capital et l'État","La marge commerciale"],1,"fin",3,"Valeur ajoutée = marge commerciale − autres achats et charges externes. L'EBE, lui, correspond à ce qui revient à l'entreprise et aux apporteurs de capitaux."],
+["Comment calcule-t-on l'excédent brut d'exploitation ?",["Valeur ajoutée − impôts et taxes − charges de personnel","Produits − charges","Ventes − achats de marchandises"],0,"fin",3,"L'EBE isole la performance de l'exploitation, avant politique de financement et d'amortissement."],
+["Quelle est la norme du ratio d'autonomie financière ?",["Supérieur à 0,2","Supérieur à 0,5","Inférieur à 0,5"],0,"fin",3,"Autonomie financière = capitaux propres / total du bilan. Il mesure le poids des fonds propres et le niveau d'endettement."],
+["Quelle est la norme du ratio d'endettement ?",["Supérieur à 0,5","Inférieur à 0,5","Supérieur à 1"],1,"fin",3,"Endettement = total des emprunts / total du bilan. Au-delà de la moitié du bilan, les banquiers se méfient et la capacité à emprunter encore est épuisée."],
+["Quelle est la différence entre taux de marge et taux de marque ?",["Le taux de marge rapporte la marge au coût d'achat, le taux de marque au chiffre d'affaires","Ce sont deux noms pour le même calcul","Le taux de marge se calcule hors taxes, le taux de marque TTC"],0,"fin",3,"C'est le piège classique. Taux de marge = marge / coût d'achat. Taux de marque = marge / ventes."],
+["À quelles questions répond un plan de prospection ?",["Qui, quoi, où, quand","Quelles cibles, quels objectifs, quelles actions, quel budget, quel suivi","Pourquoi, comment, combien"],1,"psp",1,"Cinq questions. Les cibles sont hiérarchisées, les objectifs chiffrés et datés, et le plan se termine toujours par un tableau de bord."],
+["Que contient le tableau de bord d'un plan de prospection ?",["Les noms des prospects et leurs coordonnées","Des colonnes Objectif, Réalisé, Écart, avec une action corrective","Le détail des coûts par action"],1,"psp",2,"Sans la colonne Écart et l'action corrective, ce n'est pas un tableau de bord mais une liste. C'est ce que le jury vérifie."],
+["Quand un contact devient-il un prospect qualifié ?",["Dès qu'on a son adresse mail","Quand on connaît son activité, sa taille, ses clients, son positionnement, son décisionnaire, sa solvabilité et son intérêt réel","Quand il a répondu à une relance"],1,"psp",2,"La qualification évite de dépenser son budget de prospection sur des contacts qui n'achèteront jamais."],
+["Quel est le double intérêt de l'assurance prospection ?",["Un soutien de trésorerie immédiat et une assurance contre l'échec commercial","Une garantie de change et une garantie d'impayé","Une subvention et une exonération fiscale"],0,"psp",1,"C'est l'argument à donner à l'oral : l'entreprise ne rembourse vraiment que si la prospection a réussi, ce qui rend le risque acceptable pour une PME."],
+["Quelle est la quotité garantie de l'assurance prospection ?",["50 % des dépenses éligibles","65 % des dépenses éligibles","100 % des dépenses éligibles"],1,"psp",3,"65 % des dépenses de prospection éligibles, avec un versement d'une première tranche de 50 % à la signature du contrat."],
+["Quelles sont les conditions d'accès à l'assurance prospection ?",["TPE, PME et ETI, CA inférieur à 500 M€, budget de prospection d'au moins 30 000 €","Toute entreprise française sans condition","Uniquement les entreprises de plus de 50 salariés"],0,"psp",3,"Ces trois conditions sont à citer telles quelles si le jury pousse sur le dispositif."],
+["Quelles sont les trois périodes de l'assurance prospection ?",["Prospection 2 ou 3 ans, franchise 2 ans, remboursement sur 3 ou 4 ans","Prospection 1 an, franchise 1 an, remboursement sur 2 ans","Prospection 5 ans puis remboursement immédiat"],0,"psp",3,"La franchise laisse le temps au chiffre d'affaires de se construire avant que le remboursement ne commence."],
+["Comment se calcule le remboursement de l'assurance prospection ?",["Un montant fixe annuel","Un minimum forfaitaire de 30 % de l'avance, puis un complément calculé sur le CA export réalisé dans la zone garantie","Intégralement, quel que soit le résultat"],1,"psp",3,"Et en cas d'échec, le reste est pris en charge. C'est tout le principe de l'assurance contre l'échec commercial."],
+["Quelles dépenses l'assurance prospection couvre-t-elle ?",["Uniquement les frais de salon","Déplacements, salaires pendant les déplacements, études de marché, conseils juridiques, publicité, site, adaptation du produit, frais d'implantation, salons, V.I.E","Uniquement les études de marché"],1,"psp",3,"Le V.I.E est lui-même finançable par l'assurance prospection : c'est un bon point à glisser si le jury parle d'implantation."],
+["Quels sont les quatre types de veille ?",["Commerciale, technologique, environnementale, juridique","Interne, externe, primaire, secondaire","Stratégique, opérationnelle, tactique, financière"],0,"vei",1,"Commerciale : clients, concurrents, prix. Technologique : innovations, brevets. Environnementale : contexte général. Juridique : normes, réglementation."],
+["Qu'organise le système d'information marketing ?",["La production et la logistique","La collecte, l'analyse et la diffusion de l'information commerciale","La facturation et le recouvrement"],1,"vei",1,"Le responsable marketing définit les besoins, analyse, planifie et met en œuvre, puis l'information est diffusée. Chaque membre de l'entreprise peut être une source stratégique."],
+["Quels outils de veille avez-vous utilisés ?",["Uniquement Google","Plateformes de veille comme Sindup, flux RSS en mode push avec un agrégateur, Netvibes, Website-Watcher, Google Alerts","Uniquement les réseaux sociaux"],1,"vei",2,"Les flux RSS fonctionnent en mode « push » : l'information vient à toi. Website-Watcher surveille le contenu des sites concurrents."],
+["Où trouver des listes d'importateurs et des fiches marché ?",["Auprès de l'OMC","Auprès de Business France et de Team France Export","Auprès de la Banque mondiale"],1,"sou",2,"Business France fournit fiches marché, mise en relation et listes d'importateurs. Team France Export est le guichet unique qui regroupe Business France, les CCI et Bpifrance."],
+["À quoi sert Access2Markets ?",["À trouver des clients","À connaître les droits de douane et les accords de l'Union européenne","À assurer les créances export"],1,"sou",3,"C'est l'outil de la Commission européenne. Pour les formalités françaises, on passe par la Douane ; pour le risque pays, par Coface."],
+["Entre standardisation et adaptation de l'offre, quelle est la voie moyenne ?",["La segmentation","La glocalisation","La diversification"],1,"mkt",2,"Un socle global, ajusté à la marge selon les marchés. La standardisation donne des économies d'échelle, l'adaptation une meilleure acceptation locale."],
+["Pourquoi le coût de revient export dépend-il de l'Incoterm choisi ?",["Parce que l'Incoterm fixe le taux de change","Parce qu'il fixe jusqu'où le vendeur supporte les frais","Parce qu'il détermine le mode de paiement"],1,"prx",3,"Plus on va vers DDP, plus de frais d'approche entrent dans le coût de revient, et plus le prix de vente export doit être élevé pour conserver la marge."],
+["Quelle est la logique de construction d'un prix de vente export ?",["Prix du marché local, moins la marge","Coût de revient export, plus la marge souhaitée, puis vérification face aux prix du marché local","Prix français, plus 20 %"],1,"prx",2,"Si le prix obtenu dépasse ce que le marché accepte, il faut revoir le mode de déploiement, l'Incoterm ou l'adaptation du produit."]
 ];
 
 /* ---------- données ---------- */
@@ -994,8 +1041,7 @@ function startDeck(){
   packName = (selMat === 'all' ? 'Toutes matières' : matOf(selMat).short)
            + (selLvl ? ' · ' + LVL[selLvl-1].t : '');
   deck = pool().slice().sort(() => Math.random() - .5);
-  $('#face-f').style.background = mesh(col);
-  $('#face-b').style.background = mesh(col);
+  $('#rcard').style.background = mesh(col);
   document.documentElement.style.setProperty('--a', light(col));
   pos = 0; done = false;
   $('#rev-home').hidden = true; $('#rev-run').hidden = false;
@@ -1004,35 +1050,34 @@ function startDeck(){
 }
 function setFlip(on){
   flipped = on;
-  $('#flip').classList.toggle('on', on);
+  $('#rcard').classList.toggle('show', on);
   $('#rev-flip').textContent = on ? (pos === deck.length-1 ? 'Terminer' : 'Compris, suivante') : 'Voir la réponse';
 }
 function drawCard(){
   const c = deck[pos];
-  const head = `<span class="row1"><span class="chip">${esc(packName)}</span>
-    <span class="cnt">${pos+1} / ${deck.length}</span></span>`;
-  $('#face-f').innerHTML = `<i class="gr"></i>${head}<div class="q">${c[0]}</div>
-    <div class="hintz">touche la carte pour la retourner</div>`;
-  $('#face-b').innerHTML = `<i class="gr"></i>${head}<div class="ln"></div>
-    <div class="lb">Réponse</div><div class="a">${c[1]}</div>`;
+  $('#rcard').innerHTML = `<i class="gr"></i>
+    <span class="row1"><span class="chip">${esc(packName)}</span>
+      <span class="cnt">${pos+1} / ${deck.length}</span></span>
+    <div class="q">${c[0]}</div>
+    <div class="hintz">touche la carte pour voir la réponse</div>
+    <div class="ans"><div class="in"><div class="lb">Réponse</div><div class="a">${c[1]}</div></div></div>`;
   $('#rev-prog').style.width = (pos / deck.length * 100) + '%';
   setFlip(false);
 }
 function flip(){ buzz(6); if (flipped) nextCard(); else setFlip(true); }
-$('#flip').onclick = () => { if (!done) { buzz(6); setFlip(!flipped); } };
+$('#rcard').onclick = () => { if (!done) { buzz(6); setFlip(!flipped); } };
 function nextCard(){
   if (pos < deck.length - 1){
     pos++;
-    if (flipped){ setFlip(false); setTimeout(drawCard, 260); } else drawCard();
+    if (flipped){ setFlip(false); setTimeout(drawCard, 200); } else drawCard();
     buzz(6);
   } else finish();
 }
 function finish(){
   done = true; setFlip(false); buzz(20);
   $('#rev-prog').style.width = '100%';
-  $('#face-f').innerHTML = `<i class="gr"></i><span class="row1"><span class="chip">${esc(packName)}</span></span>
+  $('#rcard').innerHTML = `<i class="gr"></i><span class="row1"><span class="chip">${esc(packName)}</span></span>
     <div class="burst">✓</div><div class="q">Bien joué.<br>${deck.length} cartes passées.</div>`;
-  $('#face-b').innerHTML = '';
   $('#rev-flip').textContent = 'Recommencer';
   $('#rev-flip').onclick = () => { done = false; $('#rev-flip').onclick = flip; startDeck(); };
   $('#rev-next').onclick = quit;
@@ -1046,7 +1091,6 @@ function quit(){
 $('#rev-flip').onclick = flip;
 $('#rev-next').onclick = nextCard;
 $('#rev-quit').onclick = quit;
-
 
 /* ---------- QCM oral DCI ---------- */
 let qcat = 'all', qlvl = 0, qdeck = [], qpos = 0, qgood = 0, qmiss = [], qdone = false, qlock = false;
